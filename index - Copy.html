@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hinundayan Hazard & Evacuation WebGIS</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="app">
+<aside class="sidebar">
+ <header class="brand"><span class="eyebrow">DRRM WEBGIS • REGION VIII</span><h1>Hinundayan Hazard & Evacuation Map</h1><p>Interactive spatial decision support for flood, landslide, and evacuation-facility mapping.</p></header>
+ <section class="stats"><article class="stat green"><span>FACILITY RECORDS</span><strong id="facility-count">17</strong><small>Potential and proposed sites</small></article><article class="stat red"><span>HAZARD INDICATORS</span><strong id="hazard-count">29</strong><small>Flood + landslide points</small></article></section>
+ <section class="panel"><h2>LAYER &amp; RISK FILTERS</h2>
+  <label class="field-label" for="search">Search Barangay / Site</label><input id="search" type="search" placeholder="e.g., Hubasan, Sagbok, school…">
+  <label class="field-label" for="barangay">Barangay</label><select id="barangay"><option value="">All Barangays (Hinundayan)</option></select>
+  <div class="checks">
+   <label><input type="checkbox" id="show-facilities" checked><i class="dot facility"></i> Evacuation Facilities</label>
+   <label><input type="checkbox" id="show-flood" checked><i class="dot flood"></i> Flood Risk Indicators</label>
+   <label><input type="checkbox" id="show-landslide" checked><i class="dot landslide"></i> Landslide Risk Indicators</label>
+   <label><input type="checkbox" id="show-screening" checked><i class="dot screening"></i> Unverified Screening Point</label>
+  </div>
+  <div class="risk-key"><span><i class="swatch high"></i>High</span><span><i class="swatch combined"></i>Low/Moderate</span><span><i class="swatch low"></i>Low</span></div>
+ </section>
+ <section class="panel shelter"><h2>NEAREST SAFE SHELTER TOOL</h2><p>Select a hazard indicator to estimate straight-line distance to the nearest potential evacuation facility.</p>
+  <label class="field-label" for="hazard-select">Hazard location</label><select id="hazard-select"><option value="">— Select a Hazard Point —</option></select>
+  <div id="nearest-result" class="result">Select a hazard point on the map or from the list to calculate the nearest facility.</div>
+ </section>
+ <section class="panel note"><h2>IMPORTANT DATA NOTE</h2><p>Hazard symbols are barangay-level point indicators, not surveyed hazard boundaries. Facility records are potential candidates; proposed projects are not confirmed operational shelters. Verify locations, status, and suitability with Hinundayan MDRRMO.</p><p><b>Priority locations:</b> Hubasan and Sagbok have High flood and landslide indicators. Cabulisan has a High landslide indicator.</p></section>
+ <div id="data-status" class="status">Loading GeoJSON…</div>
+</aside>
+<section class="map-wrap"><div id="map"></div><div class="map-legend"><b>MAP LEGEND</b><span><i class="dot facility"></i> Evacuation facility</span><span><i class="dot flood"></i> Flood indicator</span><span><i class="dot landslide"></i> Landslide indicator</span><span><i class="dot screening"></i> Unverified screening</span><small>Marker color shows feature class; popup shows risk level.</small></div><div class="map-title">HINUNDAYAN • SOUTHERN LEYTE</div></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="script.js"></script></body></html>
